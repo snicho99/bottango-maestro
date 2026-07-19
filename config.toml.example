@@ -1,0 +1,33 @@
+# bottango-maestro configuration.
+# Copy to `config.toml` and edit. Run with:  python -m bottango_maestro --config config.toml
+
+# --- Bottango connection ---------------------------------------------------
+# The driver connects OUT to the Bottango desktop app (Bottango is the server).
+# 59225 is Bottango's default "Socket Network Driver" port.
+bottango_host = "127.0.0.1"
+bottango_port = 59225
+
+# apiVersion echoed back in the handshake. MUST match what your Bottango build
+# expects, or Bottango will reject the driver. Reference default is "CUSTOM9".
+api_version = "CUSTOM9"
+
+# --- Maestro serial output -------------------------------------------------
+# "auto" scans for a Pololu Maestro (USB VID 0x1FFB) and uses its Command port.
+# Or set an explicit port, e.g. "COM5" (Windows) or "/dev/cu.usbmodem00123401" (macOS).
+serial_port = "auto"
+
+# Run without a real Maestro attached (state + display still work).
+mock_maestro = false
+
+# --- Timing ----------------------------------------------------------------
+# Interpolation sampling rate (Hz). 30-50 is a good range.
+tick_rate = 40
+
+# Terminal table refresh rate (Hz). Kept low so we don't redraw on every write.
+display_rate = 10
+
+# --- Channel mapping -------------------------------------------------------
+# By default the servo identifier registered by Bottango (rSVPin) is used
+# directly as the Maestro channel number. Override individual mappings here:
+# [channel_map]
+# "0" = 3   # Bottango identifier 0 -> Maestro channel 3

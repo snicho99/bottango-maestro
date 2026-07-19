@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bottango-maestro"
+version = "0.1.0"
+description = "Bridge that lets Bottango drive servos on a Pololu Maestro over USB serial."
+requires-python = ">=3.11"
+dependencies = [
+    "pyserial>=3.5",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["bottango_maestro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
