@@ -57,7 +57,13 @@ The `.venv/` directory is gitignored. Activate it in each new shell (or call
 
 Copy the example config and edit it:
 
+```powershell
+# Windows (PowerShell)
+Copy-Item config.toml.example config.toml
+```
+
 ```bash
+# macOS / Linux
 cp config.toml.example config.toml
 ```
 
@@ -74,6 +80,8 @@ Key settings (see `config.toml.example` for the full list):
 | `[channel_map]`| —                   | Optional overrides: Bottango identifier → Maestro channel. By default the identifier is used directly as the channel. |
 
 ## Run
+
+With the venv active (see Install):
 
 ```bash
 python -m bottango_maestro --config config.toml
