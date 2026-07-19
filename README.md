@@ -27,13 +27,31 @@ Bottango app  ──TCP 59225──▶  bottango-maestro  ──USB serial──
 
 ## Install
 
-Requires **Python 3.11+**.
+Requires **Python 3.11+**. Use a virtual environment so the dependencies stay isolated
+from your system Python.
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt          # runtime: pyserial, rich
+# or, for development (adds pytest):
+pip install -r requirements-dev.txt
+```
+
+**macOS / Linux:**
 
 ```bash
-python -m pip install -r requirements.txt      # runtime: pyserial, rich
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt          # runtime: pyserial, rich
 # or, for development (adds pytest):
-python -m pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt
 ```
+
+The `.venv/` directory is gitignored. Activate it in each new shell (or call
+`.venv/Scripts/python.exe` / `.venv/bin/python` directly) before running the app or tests.
 
 ## Configure
 
